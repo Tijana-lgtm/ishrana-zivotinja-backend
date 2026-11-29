@@ -2,6 +2,7 @@
 using Exam.App.Domain;
 using Exam.App.Services.Dtos;
 using Exam.App.Services.Dtos.Animals;
+using Exam.App.Services.Dtos.Groceries;
 
 namespace Exam.App.Services.Mappers
 {
@@ -27,6 +28,23 @@ namespace Exam.App.Services.Mappers
             CreateMap<AnimalSpecies, AnimalSpeciesDto>();
 
             CreateMap<Cage, CageDto>();
+
+            CreateMap<CreateGroceryTypeDto, GroceryType>();
+
+            CreateMap<GroceryType, ShowGroceryTypeDto>();
+
+            CreateMap<CreateGroceryBatchDto, GroceryBatch>()
+                    .ForMember(dest => dest.GroceryType, opt => opt.Ignore());
+
+            CreateMap<GroceryBatch, ShowGroceryBatchDto>();
+
+            CreateMap<CreateGroceryPermissionDto, GroceryPermission>()
+                .ForMember(dest => dest.AnimalSpecies, opt => opt.Ignore())
+                .ForMember(dest => dest.GroceryType, opt => opt.Ignore());
+
+            CreateMap<GroceryPermission, ShowGroceryPermissionDto>()
+                .ForMember(dest => dest.GroceryTypeName, opt => opt.MapFrom(src => src.GroceryType.Name))
+                .ForMember(dest => dest.AnimalSpeciesName, opt => opt.MapFrom(src => src.AnimalSpecies.Name));
         }
     }
 }

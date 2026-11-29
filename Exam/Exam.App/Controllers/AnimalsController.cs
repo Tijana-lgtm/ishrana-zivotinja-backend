@@ -62,6 +62,7 @@ namespace Exam.App.Controllers
             return NoContent();
         }
 
+        [AllowAnonymous]
         [HttpGet("species")]
         public async Task <IActionResult> GetAllSpecies ()
         {

@@ -297,6 +297,83 @@ namespace Exam.App.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Exam.App.Domain.GroceryBatch", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<double>("Amount")
+                        .HasColumnType("double precision");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateOnly>("DateOfArrival")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("ExpirationDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("GroceryTypeId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GroceryTypeId");
+
+                    b.ToTable("GroceryBatches");
+                });
+
+            modelBuilder.Entity("Exam.App.Domain.GroceryPermission", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AnimalSpeciesId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("GroceryTypeId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsPreferred")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AnimalSpeciesId");
+
+                    b.HasIndex("GroceryTypeId");
+
+                    b.ToTable("GroceryPermissions");
+                });
+
+            modelBuilder.Entity("Exam.App.Domain.GroceryType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("UnitOfMeasure")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("GroceryTypes");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -465,6 +542,36 @@ namespace Exam.App.Migrations
                     b.Navigation("AnimalSpecies");
 
                     b.Navigation("Cage");
+                });
+
+            modelBuilder.Entity("Exam.App.Domain.GroceryBatch", b =>
+                {
+                    b.HasOne("Exam.App.Domain.GroceryType", "GroceryType")
+                        .WithMany()
+                        .HasForeignKey("GroceryTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("GroceryType");
+                });
+
+            modelBuilder.Entity("Exam.App.Domain.GroceryPermission", b =>
+                {
+                    b.HasOne("Exam.App.Domain.AnimalSpecies", "AnimalSpecies")
+                        .WithMany()
+                        .HasForeignKey("AnimalSpeciesId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Exam.App.Domain.GroceryType", "GroceryType")
+                        .WithMany()
+                        .HasForeignKey("GroceryTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AnimalSpecies");
+
+                    b.Navigation("GroceryType");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

@@ -11,6 +11,10 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<AnimalSpecies> AnimalSpecies { get; set; }
     public DbSet<Animal> Animals { get; set; }
     public DbSet <Cage> Cages { get; set; }
+    public DbSet <GroceryType> GroceryTypes { get; set; }
+    public DbSet <GroceryBatch> GroceryBatches { get; set; }
+    public DbSet <GroceryPermission> GroceryPermissions { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -72,5 +76,24 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             .WithMany()
             .HasForeignKey (a=>a.CageId)
             .OnDelete (DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<GroceryBatch>()
+            .HasOne (g=>g.GroceryType)
+            .WithMany()
+            .HasForeignKey(g=>g.GroceryTypeId)
+            .OnDelete (DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<GroceryPermission> ()
+            .HasOne (g=>g.GroceryType)
+            .WithMany()
+            .HasForeignKey(g=>g.GroceryTypeId)
+            .OnDelete (DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<GroceryPermission>()
+            .HasOne (g=>g.AnimalSpecies)
+            .WithMany()
+            .HasForeignKey(g=>g.AnimalSpeciesId)
+            .OnDelete(DeleteBehavior.Restrict);
+
     }
 }
