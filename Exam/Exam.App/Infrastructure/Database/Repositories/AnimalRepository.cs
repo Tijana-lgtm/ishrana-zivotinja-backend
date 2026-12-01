@@ -80,5 +80,11 @@ namespace Exam.App.Infrastructure.Database.Repositories
         {
             return await _context.Cages.ToListAsync();
         }
+        public async Task<List<Animal>> GetAnimalsInCagesAsync()
+        {
+            return await _context.Animals
+                .Where(c => c.CageId != null)
+                .ToListAsync();
+        }
     }
 }

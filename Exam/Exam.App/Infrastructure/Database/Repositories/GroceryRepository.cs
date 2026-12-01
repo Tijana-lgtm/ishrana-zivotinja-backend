@@ -73,5 +73,34 @@ namespace Exam.App.Infrastructure.Database.Repositories
             await _context.SaveChangesAsync();
             return permission;
         }
+
+        public async Task<List<GroceryBatch>> GetAvailableBatchesAsync(int groceryTypeId)
+        {
+
+            var today = DateOnly.FromDateTime(DateTime.Today);
+            return await _context.GroceryBatches
+                .Where(g => g.GroceryTypeId == groceryTypeId && g.ExpirationDate>=today && g.CageId==null)
+                .OrderBy(g => g.ExpirationDate)
+                .ToListAsync();
+        }
+
+        public async Task<List<GroceryPermission>> GetPermissionsByTypeAsync(int groceryTypeId)
+        {
+            return await _context.GroceryPermissions
+                .Where (p=>p.GroceryTypeId==groceryTypeId)
+                .ToListAsync();
+        }
+        public async Task<List<GroceryBatch>> GetBatchesByIdsAsync(List<int> ids)
+        {
+            return await _context.GroceryBatches
+                .Where(b => ids.Contains(b.Id))
+                .ToListAsync();
+        }
+
+        public async Task UpdateBatchesAsync(List<GroceryBatch> batches)
+        {
+            _context.GroceryBatches.UpdateRange(batches);
+            await _context.SaveChangesAsync();
+        }
     }
 }

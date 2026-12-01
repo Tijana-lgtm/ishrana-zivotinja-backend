@@ -7,7 +7,7 @@ namespace Exam.App.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Administrator")]
+    [Authorize]
     public class AnimalsController : ControllerBase
     {
         private readonly IAnimalService _animalService;
@@ -17,6 +17,7 @@ namespace Exam.App.Controllers
             _animalService = animalService;
         }
 
+        [Authorize(Roles = "Administrator")]
         [HttpGet]
         public async Task<IActionResult> GetAll(
             [FromQuery] int? animalSpeciesId,
@@ -26,12 +27,14 @@ namespace Exam.App.Controllers
             return Ok(await _animalService.GetAllAsync(animalSpeciesId, cageId, unassigned));
         }
 
+        [Authorize(Roles = "Administrator")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
             return Ok(await _animalService.GetByIdAsync(id));
         }
 
+        [Authorize(Roles = "Administrator")]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateAnimalDto dto)
         {
@@ -43,36 +46,39 @@ namespace Exam.App.Controllers
             return Ok(created);
         }
 
+        [Authorize(Roles = "Administrator")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, [FromBody] UpdateAnimalDto dto)
         {
             if (!ModelState.IsValid)
             {
-                return BadRequest (ModelState);
+                return BadRequest(ModelState);
             }
 
             var updated = await _animalService.UpdateAsync(id, dto);
             return Ok(updated);
         }
 
+        [Authorize(Roles = "Administrator")]
         [HttpDelete("{id}")]
-        public async Task <IActionResult> Delete (int id)
+        public async Task<IActionResult> Delete(int id)
         {
             await _animalService.DeleteAsync(id);
             return NoContent();
         }
 
-        [AllowAnonymous]
+        [Authorize(Roles = "Administrator,Nutricionista")]
         [HttpGet("species")]
-        public async Task <IActionResult> GetAllSpecies ()
+        public async Task<IActionResult> GetAllSpecies()
         {
-            return Ok (await _animalService.GetSpeciesAsync());
+            return Ok(await _animalService.GetSpeciesAsync());
         }
 
+        [Authorize(Roles = "Administrator,Negovatelj")]
         [HttpGet("cages")]
-        public async Task <IActionResult> GetCagesAsync ()
+        public async Task<IActionResult> GetCages()
         {
-            return Ok (await _animalService.GetCagesAsync());
+            return Ok(await _animalService.GetCagesAsync());
         }
     }
 }

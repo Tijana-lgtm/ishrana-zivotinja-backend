@@ -308,6 +308,9 @@ namespace Exam.App.Migrations
                     b.Property<double>("Amount")
                         .HasColumnType("double precision");
 
+                    b.Property<int?>("CageId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Code")
                         .IsRequired()
                         .HasColumnType("text");
@@ -321,7 +324,12 @@ namespace Exam.App.Migrations
                     b.Property<int>("GroceryTypeId")
                         .HasColumnType("integer");
 
+                    b.Property<DateTime?>("PlacedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("CageId");
 
                     b.HasIndex("GroceryTypeId");
 
@@ -546,11 +554,18 @@ namespace Exam.App.Migrations
 
             modelBuilder.Entity("Exam.App.Domain.GroceryBatch", b =>
                 {
+                    b.HasOne("Exam.App.Domain.Cage", "Cage")
+                        .WithMany()
+                        .HasForeignKey("CageId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Exam.App.Domain.GroceryType", "GroceryType")
                         .WithMany()
                         .HasForeignKey("GroceryTypeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Cage");
 
                     b.Navigation("GroceryType");
                 });

@@ -83,6 +83,12 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             .HasForeignKey(g=>g.GroceryTypeId)
             .OnDelete (DeleteBehavior.Restrict);
 
+        modelBuilder.Entity<GroceryBatch> ()
+            .HasOne (g=>g.Cage)
+            .WithMany()
+            .HasForeignKey (g=>g.CageId)
+            .OnDelete (DeleteBehavior.Restrict);
+
         modelBuilder.Entity<GroceryPermission> ()
             .HasOne (g=>g.GroceryType)
             .WithMany()

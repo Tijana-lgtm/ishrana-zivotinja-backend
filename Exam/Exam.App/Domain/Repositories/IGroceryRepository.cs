@@ -12,5 +12,11 @@
         Task <List<GroceryPermission>> GetAllPermissionsAsync ();
         Task <GroceryPermission> GetPermissionByIdAsync (int id);
         Task <GroceryPermission> AddPermissionAsync (GroceryPermission permission);
+
+        Task<List<GroceryBatch>> GetAvailableBatchesAsync(int groceryTypeId);
+
+        Task<List<GroceryPermission>> GetPermissionsByTypeAsync(int groceryTypeId);
+        Task<List<GroceryBatch>> GetBatchesByIdsAsync(List<int> ids);
+        Task UpdateBatchesAsync(List<GroceryBatch> batches);
     }
 }

@@ -10,5 +10,7 @@
 
         Task <List<AnimalSpecies>> GetAllSpeciesAsync();
         Task <List<Cage>> GetAllCagesAsync();
+
+        Task<List<Animal>> GetAnimalsInCagesAsync();
     }
 }

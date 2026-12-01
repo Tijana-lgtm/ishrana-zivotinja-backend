@@ -15,5 +15,11 @@ namespace Exam.App.Services
 
         Task<List<ShowGroceryPermissionDto>> GetAllPermissionsAsync();
         Task<ShowGroceryPermissionDto> AddPermissionAsync(CreateGroceryPermissionDto permission);
+
+        Task<List<ShowGroceryBatchDto>> GetAvailableBatchesAsync(int groceryId, double amount);
+
+        Task<List<CageFeedingDto>> GetCagesByGroceryTypeAsync(int groceryTypeId);
+
+        Task<List<ShowGroceryBatchDto>> PlaceBatchesAsync(PlaceBatchesDto dto);
     }
 }
